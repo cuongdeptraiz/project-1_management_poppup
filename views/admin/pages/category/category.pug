@@ -1,0 +1,134 @@
+extends ../../layouts/default.pug
+include ../../mixins/filterStatus.pug
+include ../../mixins/formSearch.pug
+include ../../mixins/pagination.pug
+include ../../mixins/formChangeMulti.pug
+
+
+block main
+  if(role.quyen.includes("category_view"))
+    - if(messages.success)
+      .messages.info
+      div(class="alert alert-success " id="alerts" role="alert") #{messages.success}
+    - if(messages.danger)
+      .messages.info
+      div(class="alert alert-danger " id="alerts" role="alert") #{messages.danger}
+    h2.title_pages Danh sách danh mục
+    .card.mb-3
+      .card-header Bộ lọc và Tìm kiếm
+      .card-body
+        .row
+          .col-6
+            +filterStatus(fillerStatus)
+          .col-6
+            +formSearch()
+    .card.mb-3
+      .card-header Danh sách
+      .card-body
+        .row
+          .col-8
+            if(role.quyen.includes("category_update") || role.quyen.includes("category_delete"))
+              +formChangeMulti()
+          .col-4
+            .inner_add_trash
+              if(role.quyen.includes("category_create"))
+                a(
+                  href=`${prefixAdmin}/category/create`
+                  class="btn btn-outline-success"
+                ) + Thêm danh mục
+              a(
+                href=`${prefixAdmin}/category/trash`
+                class="btn btn-outline-success"
+              ) Thùng rác          
+        table(
+          class="table table-hover table-sm"
+          checkbox_multi
+          )
+          thead
+            tr
+
+              th STT
+              th Hình ảnh
+              th Tiêu đề   
+              th Danh mục cha
+              th Trạng thái
+              if(role.quyen.includes("category_update") || role.quyen.includes("category_delete") || role.quyen.includes("category_view"))
+                th Hành động
+              if(role.quyen.includes("category_update") || role.quyen.includes("category_delete"))
+                th
+                  input(id="checkAll" type="checkbox" name="check_all")
+          tbody                        
+            each item,index in categorys
+              tr
+
+                td #{index+1}
+                td
+                  img(
+                    class="img_admin"
+                    src=item.hinh_anh
+                    alt="Sản phẩm"
+                    width="100px"
+                    height="auto")
+                td #{item.ten_danh_muc}
+                td #{item.danh_muc_cha}
+                td
+                  if(role.quyen.includes("category_create"))
+                    if(item.trang_thai == "active")
+                      a(
+                        href="javascript:;" 
+                        data_status=item.trang_thai 
+                        data_id=item.id
+                        class="badge badge-success" 
+                        button_change_status
+                      ) Hoạt động
+                    else
+                      a(
+                        href="javascript:;" 
+                        data_status=item.trang_thai
+                        data_id=item.id
+                        class="badge badge-danger "
+                        button_change_status
+                      ) Dừng hoạt động
+                  else
+                    if(item.trang_thai == "active")
+                      a(
+                        href="javascript:;"
+                        class="badge badge-success" 
+                      ) Hoạt động
+                    else
+                      a(
+                        href="javascript:;" 
+                        class="badge badge-danger "
+                      ) Dừng hoạt động
+                td
+                  button(class="btn btn-info btn-sm ml-1" btn_infomation data_id=item.id) Chi tiết
+                  if(role.quyen.includes("category_update"))
+                    button(class="btn btn-warning btn-sm" btn_update_product data_id=item.id) Sửa
+                  if(role.quyen.includes("category_delete"))
+                    button(class="btn btn-danger btn-sm ml-1" btn_delete data_id=item.id) Xóa
+                th
+                  if(role.quyen.includes("category_update") || role.quyen.includes("category_delete"))
+                    input(type="checkbox" name="id" value=item.id)
+    +pagination()
+    form(
+      action=""
+      method="POST"
+      id="form_change_status"
+      data_path=`${prefixAdmin}/category/change_status`
+    )
+    form(
+      action=""
+      method="POST"
+      id="form_delete"
+      data_path=`${prefixAdmin}/category/delete`
+    )
+    form(
+      action=""
+      method="POST"
+      id="form_update"
+      data_path=`${prefixAdmin}/category/update`
+    )
+    script(src="/admin/javascript/products.js")
+    script(src="/admin/javascript/category.js")
+  else
+    h3 Bạn bị hạn chế quyền này

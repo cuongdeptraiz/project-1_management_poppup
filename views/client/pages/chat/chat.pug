@@ -1,0 +1,31 @@
+extends ../../layouts/default.pug
+
+block main
+  h3(style="text-align: center;font-size: 40px;color:#FF9182") Trò chuyện
+  .row
+    .col-12
+      .chat(my_id=users.id)
+        .inner_body
+          each chats in chat
+            div(class=(chats.user_id == users.id ? "inner_outgoing" : "inner_incoming"))
+              if(chats.user_id == users.id)
+                .inner_name Bạn
+              else
+                .inner_name #{chat.userName}
+              .inner_content #{chats.content}
+        .inner_foot
+          form(
+            class="inner_form"
+            acction=""
+          )
+            input(
+              inputChat
+              type="text"
+              placeholder="Nhập nội dung..."
+              name="content"    
+            )
+            span(class="btn_icon") 
+              i.fa-regular.fa-face-smile(style="line-height: 42px;font-size: 28px;")
+            button Gửi
+  div(class="tooltip" role="tooltip")
+    emoji-picker

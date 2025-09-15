@@ -1,0 +1,127 @@
+extends ../../layouts/default.pug
+
+block main
+  if(role.quyen.includes("products_update"))
+    .main_create
+      h2 Cập nhật sản phẩm
+      each item in products
+        form(
+          action=`${prefixAdmin}/product/updateItemProduct?_method=PATCH`
+          id="form_update_product"
+          method="POST"
+          enctype="multipart/form-data"
+        )
+          div(class="form-group d-none")
+            label(for="id") Mã
+            input(
+              type="text"
+              class="form-control"
+              id="id"
+              name="id"
+              value=item.id
+            )
+          div(class="form-group")
+            p(style="margin:0") Ảnh
+            input(
+              type="file"
+              class="form-control-file"
+              id="hinh_anh"
+              name="hinh_anh"
+              value=item.hinh_anh
+              accept="image/*"
+              upload_image_input
+            )
+            img(class="image_preview" src="" upload_image_preview)
+            span(class="reload" reload_image) x
+          div(class="form-group")
+            label(for="ten_san_pham") Tiêu đề
+            input(
+              type="text"
+              class="form-control"
+              id="ten_san_pham"
+              name="ten_san_pham"
+              value=item.ten_san_pham
+              required
+            )
+          div(class="form-group")
+            label(for="danh_muc") Danh mục
+            select(
+              name="danh_muc"
+              id="danh_muc"
+              class="form-control"
+              )
+              option(disabled selected) -- Chọn danh mục --
+                each category in categorys
+                  option(value=category.ten_danh_muc) #{category.ten_danh_muc}
+          div(class="form-group")
+            label(for="mo_ta") Mô tả
+            textarea(
+              class="form-control"
+              id="mo_ta"
+              name="mo_ta"
+              rows="3"
+            )=item.mo_ta
+          div(class="form-group")
+            label(for="giam_gia") % Giảm giá
+            input(
+              type="number"
+              class="form-control"
+              id="giam_gia"
+              name="giam_gia"
+              min="0"
+              value=item.giam_gia
+              required
+            )
+          div(class="form-group")
+            label(for="gia") Giá
+            input(
+              type="number"
+              class="form-control"
+              id="gia"
+              name="gia"
+              min="0"
+              value=item.gia
+              required
+            )
+          div(class="form-group")
+            label(for="so_luong") Số lượng
+            input(
+              type="number"
+              class="form-control"
+              id="so_luong"
+              name="so_luong"
+              min="1"
+              value=item.so_luong
+              required
+            )
+          div(class="form-group form-check form-check-inline")
+            input(
+              type="radio"
+              class="form-check-input"
+              id="statusActive"
+              name="trang_thai"
+              value="active"
+              checked
+            )
+            label(for="quantity" class="form-check-label") Đang hoạt động
+          div(class="form-group form-check form-check-inline")
+            input(
+              type="radio"
+              class="form-check-input"
+              id="statusInActive"
+              name="trang_thai"
+              value="inactive"
+            )
+            label(for="quantity" class="form-check-label") Dừng hoạt động
+          div(class="form-group")
+            button(
+              type="submit"
+              class="add_item"
+
+            ) Cập nhật
+            button(class="back")
+              a(href=`${prefixAdmin}/product`) Quay lại  
+    script(src="/admin/javascript/products.js")
+    script(src="/admin/javascript/javascript.js")
+  else
+    h3 Bạn bị hạn chế quyền này

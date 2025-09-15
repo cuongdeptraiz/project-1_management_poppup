@@ -1,0 +1,61 @@
+.sider
+  div.inner_avatar
+    a(href="/")
+      img(src=user.avatar)
+    div.inner_info.animate__animated.animate__zoomIn
+      .inner_tamgiac
+      .inner_titles
+        if(role)
+          span #{role.tieu_de}
+      .inner_main
+        ul
+          li
+            a(href=`${prefixAdmin}/my_account`) Thông tin cá nhân
+          li
+            a(href="#") Đặc quyền thành viên
+          li
+            a(href="#") Tiện ích, dịch vụ
+          li
+            a(href=`${prefixAdmin}/order`) Đơn hàng
+          if role.quyen.includes("account_view")
+            li
+              a(href=`${prefixAdmin}/account`) Quản lí tài khoản
+          li
+            a(href="#") Quy định, chính sách
+          li
+            a(href="#") Về trang người dùng
+      .inner_logout
+        li
+          a(href=`${prefixAdmin}/logout`)
+            i.fa-solid.fa-right-from-bracket
+            |  Đăng xuất
+  div.inner_name #{user.full_name}    
+  marquee(class="marquee_admin" style="color:white") Bibomart
+
+  div.inner_menu
+    ul
+      li
+        a(href=`${prefixAdmin}/dashboard`)
+          i.fa-solid.fa-house
+          | Tổng quan
+      if role.quyen.includes("category_view")
+        li
+          a(href=`${prefixAdmin}/category`)
+            i.fa-solid.fa-layer-group
+            | Danh mục
+      if role.quyen.includes("products_view")
+        li
+          a(href=`${prefixAdmin}/product`)
+            i.fa-brands.fa-shopify
+            | Sản phẩm
+      if role.quyen.includes("role_view")
+        li
+          a(href=`${prefixAdmin}/role`)
+            i.fa-brands.fa-docker
+            | Nhóm quyền
+      li
+        a(href=`${prefixAdmin}/setting/general`)
+          i.fa-solid.fa-house
+          | Cài đặt chung
+
+

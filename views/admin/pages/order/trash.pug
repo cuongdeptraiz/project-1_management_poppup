@@ -1,0 +1,95 @@
+extends ../../layouts/default.pug
+include ../../mixins/filterStatus.pug
+include ../../mixins/formSearch.pug
+include ../../mixins/pagination.pug
+include ../../mixins/formChangeMulti.pug
+include ../../mixins/moment.pug
+
+
+block main
+  if(role.quyen.includes("products_view"))
+    - if(messages.success)
+      .messages.info
+        div(class="alert alert-success animate__animated animate__backInRight" id="alerts" role="alert") #{messages.success}
+    - if(messages.danger)
+      .messages.info
+        div(class="alert alert-danger animate__animated animate__backInRight" id="alerts" role="alert") #{messages.danger}
+    h2.title_pages Danh sách thùng rác
+    .card.mb-3
+      .card-header Bộ lọc và Tìm kiếm
+      .card-body
+        .row
+          .col-6
+          .col-6
+            +formSearch()
+    .card.mb-3
+      .card-header Danh sách 
+      .card-body
+        .row
+          .col-8
+          .col-4
+            .inner_add_trash
+              a(
+                href=`${prefixAdmin}/order`
+                class="btn btn-outline-success"
+              ) 
+                i.fa-solid.fa-trash 
+                | Quay lại
+        table(
+          class="table table-hover table-sm"
+          checkbox_multi
+          )
+          thead
+            tr
+
+              th STT
+              th Họ tên
+              th Số điện thoại  
+              th Địa chỉ
+              th Trạng thái
+              th Hành động
+          tbody                        
+            each item,index in orders
+              tr
+                td #{index+1}
+                td(style="text-align:left") #{item.userInfo.fullName}
+                td 0#{item.userInfo.phone}
+                td #{item.userInfo.address}
+                td 
+                  if(item.status=="wait")
+                    a(
+                      href="javascript:;" 
+                      data_status=item.status
+                      data_id=item.id
+                      class="badge badge-warning" 
+                      button_change_status_order
+                    ) Chờ xác nhận
+                  if(item.status=="approved")
+                    a(
+                      href="javascript:;" 
+                      data_status=item.status
+                      data_id=item.id
+                      class="badge badge-success" 
+                      button_change_status_order
+                    ) Đã duyệt
+                td
+                  button(class="btn btn-info btn-sm ml-1" btn_update_trash data_id=item.id) Khôi phục
+                  if(role.quyen.includes("products_delete"))
+                    button(class="btn btn-danger btn-sm ml-1" btn_delete_trash data_id=item.id) Xóa
+    +pagination()
+    form(
+      action=""
+      method="POST"
+      id="form_update_trash"
+      data_path=`${prefixAdmin}/order/update_trash`
+    )
+    form(
+      action=""
+      method="POST"
+      id="form_delete_trash"
+      data_path=`${prefixAdmin}/order/delete_trash`
+    )
+    script(src="/admin/javascript/order.js")
+    script(src="/admin/javascript/javascript.js")
+  else
+    h3 Bạn bị hạn chế quyền này

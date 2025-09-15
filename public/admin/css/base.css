@@ -1,0 +1,53 @@
+a {
+  text-decoration: none;
+}
+li {
+  list-style-type: none;
+}
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+tr {
+  text-align: center;
+}
+.badge-success {
+  background-color: #a9f1a8;
+}
+.badge-danger {
+  background-color: #ff9182;
+}
+.badge-warning {
+  background-color: #ffc107;
+}
+.title_pages {
+  text-align: left;
+  margin-left: 20px;
+}
+.add_item {
+  width: 96.79px;
+  height: 37.6px;
+  border: none;
+  background-color: #a9f1a8;
+  border-radius: 5px;
+}
+.add_item:hover {
+  background-color: #e1ea8f;
+  border: 1px solid #e1ea8f;
+}
+.back {
+  margin-left: 15px;
+  width: 96.79px;
+  height: 37.6px;
+  border: none;
+  background-color: transparent;
+}
+.back:hover {
+  background-color: #e1ea8f;
+  border-radius: 5px;
+  border: 1px solid #e1ea8f;
+}
+body {
+  overflow-y: hidden;
+}

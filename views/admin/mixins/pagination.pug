@@ -1,0 +1,19 @@
+mixin pagination()
+    nav
+        ul.pagination
+            if(pagination.currentPage>1)
+                li.page-item
+                    button(class="page-link next after" button_pagination=1) Trang đầu
+                li.page-item
+                    button(class="page-link next before" button_pagination=pagination.currentPage-1) Trang trước
+            if(pagination.currentPage>=1)
+                - for(var i = pagination.currentPage-1;i<=pagination.currentPage+1;i++)
+                    if(i>=1 && i <= pagination.totalPage)
+                        li(class=`page-item ${pagination.currentPage == i ? "active" : ""}`)
+                            button(class="page-link" button_pagination=i) #{i}
+
+            if(pagination.currentPage<pagination.totalPage)
+                li.page-item
+                    button(class="page-link next after" button_pagination=pagination.currentPage+1) Kế tiếp
+                li.page-item
+                    button(class="page-link next after" button_pagination=pagination.totalPage) Trang cuối

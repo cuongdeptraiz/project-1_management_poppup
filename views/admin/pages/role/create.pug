@@ -1,0 +1,39 @@
+extends ../../layouts/default.pug
+
+block main
+  if(role.quyen.includes("role_create"))
+    .main_create
+      h2(style="margin-bottom:5") Thêm mới nhóm quyền
+
+      form(
+        action=`${prefixAdmin}/role/createItem`
+        id="form_create_role"
+        method="POST"
+      )
+        div(class="form-group")
+          label(for="tieu_de") Tiêu đề
+          input(
+            type="text"
+            class="form-control"
+            id="tieu_de"
+            name="tieu_de"
+            required
+          )
+        div(class="form-group")
+          label(for="mo_ta") Mô tả
+          textarea(
+            class="form-control"
+            id="mo_ta"
+            name="mo_ta"
+            rows="3"
+          )
+        div(class="form-group")
+          button(
+            type="submit"
+            class="add_item"
+
+          ) Thêm mới
+          button(class="back")
+            a(href=`${prefixAdmin}/role`) Quay lại  
+  else
+    h3 Bạn bị hạn chế quyền này

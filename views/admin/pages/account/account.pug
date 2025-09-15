@@ -1,0 +1,117 @@
+extends ../../layouts/default.pug
+include ../../mixins/filterStatus.pug
+include ../../mixins/formSearch.pug
+include ../../mixins/pagination.pug
+include ../../mixins/formChangeMulti.pug
+
+
+block main
+  if(role.quyen.includes("account_view"))
+    - if(messages.success)
+      .messages.info
+        div(class="alert alert-success " id="alerts" role="alert") #{messages.success}
+    - if(messages.error)
+      .messages.info
+        div(class="alert alert-danger " id="alerts" role="alert") #{messages.error}
+    h2.title_pages Danh sách tài khoản
+    .card.mb-3
+      .card-header Bộ lọc và Tìm kiếm
+      .card-body
+        .row
+          .col-6
+            +filterStatus(fillerStatus)
+          .col-6
+            +formSearch()
+    .card.mb-3
+      .card-header Danh sách
+      .card-body
+        .row
+          .col-8
+            if(role.quyen.includes("account_update") || role.quyen.includes("account_delete"))
+              +formChangeMulti()
+          .col-4
+            .inner_add_trash
+              if(role.quyen.includes("account_create"))
+                a(
+                  href=`${prefixAdmin}/account/create`
+                  class="btn btn-outline-success"
+                ) + Tạo tài khoản
+              a(
+                href=`${prefixAdmin}/account/trash`
+                class="btn btn-outline-success"
+              ) Thùng rác          
+        table(
+          class="table table-hover table-sm"
+          checkbox_multi
+          )
+          thead
+            tr
+
+              th STT
+              th Hình ảnh
+              th Họ & tên  
+              th Email  
+              th Số điện thoại
+              th Trạng thái
+              if(role.quyen.includes("account_update") || role.quyen.includes("account_delete") || role.quyen.includes("account_view"))
+                th Hành động
+              th
+                if(role.quyen.includes("account_update") || role.quyen.includes("account_delete"))
+                  input(id="checkAll" type="checkbox" name="check_all")
+          tbody                        
+            each item,index in accounts
+              tr
+
+                td #{index+1}
+                td
+                  img(
+                    class="img_admin"
+                    src=item.avatar
+                    alt="Avatar"
+                    width="100px"
+                    height="auto")
+                td(style="text-align:left") #{item.full_name}
+                td #{item.email}
+                td #{item.phone}
+                td
+                  if(role.quyen.includes("account_update"))
+                    if(item.trang_thai == "active")
+                      a(
+                        href="javascript:;" 
+                        data_status=item.trang_thai 
+                        data_id=item.id
+                        class="badge badge-success" 
+                        button_change_statu
+                      ) Hoạt động
+                    else
+                      a(
+                        href="javascript:;" 
+                        data_status=item.trang_thai
+                        data_id=item.id
+                        class="badge badge-danger "
+                        button_change_statu
+                      ) Dừng hoạt động
+                  else
+                    if(item.trang_thai == "active")
+                      a(
+                        href="javascript:;" 
+                        class="badge badge-success" 
+                      ) Hoạt động
+                    else
+                      a(
+                        href="javascript:;" 
+                        class="badge badge-danger "
+                      ) Dừng hoạt động
+                td
+                  button(class="btn btn-info btn-sm ml-1" btn_infomation data_id=item.id) Chi tiết
+                  if(role.quyen.includes("account_update"))
+                    button(class="btn btn-warning btn-sm" btn_update_product data_id=item.id) Sửa
+                  if(role.quyen.includes("account_delete"))
+                    button(class="btn btn-danger btn-sm ml-1" btn_delete data_id=item.id) Xóa
+                th
+                  if(role.quyen.includes("account_update") || role.quyen.includes("account_delete"))
+                    input(type="checkbox" name="id" value=item.id)
+    +pagination()
+  else
+    h3 Bạn bị hạn chế quyền này
+

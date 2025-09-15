@@ -1,0 +1,94 @@
+extends ../../layouts/default.pug
+
+block main
+  - if(messages.success)
+    .messages.info
+      div(class="alert alert-success animate__animated animate__bounceInDown" id="alerts" role="alert" 
+      style="position: absolute;width: 300px;text-align: center;top: 165px;left: 550px;z-index: 9999;") #{messages.success}
+  .section_cart(style="margin-top: 15px;")
+    .row(style="margin: 0px 15px;")
+      .inner_title(style="margin: 10px 85px;")
+        span Trang chủ > Giỏ hàng
+
+      .col-9
+        .card.mb-3
+          .card-header Danh sách giỏ hàng
+          .card-body
+            table(
+            class="table table-hover table-sm"
+            )
+              thead
+                tr
+                  th STT
+                  th Hình ảnh
+                  th Tên sản phẩm  
+                  th Giá 
+                  th Số lượng 
+                  th Tổng tiền 
+                  th Hành động 
+                  th
+                    input(id="checkAll" type="checkbox" name="check_all")
+              tbody
+                if(cart.products.length > 0)
+                  each item,index in cart.products
+                    tr
+                      td #{index+1}
+                      td
+                        img(
+                        class="img_admin"
+                        src=item.productInfo.hinh_anh
+                        alt="Sản phẩm"
+                        width="100px"
+                        height="auto")
+                      td(style="text-align:left") 
+                        a(href=`/${item.productInfo.slug}` style="text-decoration: none;color:#CBCBCB") #{item.productInfo.ten_san_pham}
+                      td(style="text-align:left") #{item.productInfo.priceNew}$
+                      td 
+                        input(
+                          input_quantity_cart
+                        type="number"
+                        style="width: 70px;"
+                        min="1"
+                        max=""
+                        value=item.quantity
+                        item_id=item.product_id
+                        )
+                      td(style="text-align:left") #{Number(item.productInfo.priceNew*item.quantity).toLocaleString("vi-VN")}$
+                      td                      
+                        button(class="btn btn-danger btn-sm ml-1" type="submit" btn_delete_cart data_id=item.product_id) Xóa
+
+                      td
+                        input(type="checkbox" name="id" value="")   
+      .col-3(class="text-center" style="background-color:#F9F9F9;border-radius: 5px;padding: 15px 20px;")
+        .inner_total_price_cart
+          .title
+            h4(style="color: #FF9182;font-size: 30px") Tổng tiền
+
+          .total_price.d-flex.justify-content-between
+            .inner_text
+              span Tổng tiền đơn hàng
+            .inner_price
+              <b>#{cart.totalPrice}$</b>
+          .quantity_product.d-flex.justify-content-between
+            .inner_text
+              span Số lượng sản phẩm
+            .inner_quantity
+              <b>12</b>
+          .continue
+            form(
+              action="/checkout"
+              method="POST"
+            )
+              button(
+                type="submit"
+                class="btn btn-success"
+                style="width: 235px;margin-top: 25px;"
+              ) Thanh toán
+    form(
+      action=""
+      method="GET"
+      id="form_delete_product_cart"
+      data_path=`/cart/delete`
+    )
+    script(src="/javascript/cart.js")
+    script(src="/javascript/script.js")

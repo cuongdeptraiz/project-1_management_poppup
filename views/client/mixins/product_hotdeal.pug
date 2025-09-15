@@ -1,0 +1,35 @@
+mixin product_hotdeal()
+  .inner_product_hotdeal
+    .inner_title
+      .container
+        .row
+          .col-6
+            .text_hotdeal
+              h3.text_name Hot Deal
+          .col-6
+            .text_view_all
+              p.text_name
+                a(href="#") Xem tất cả >
+    .inner_list_product
+      .swiper.mySwiper.swiperHotdeal
+        .swiper-wrapper
+          each item in products
+            if(item.giam_gia>0 && item.so_luong>0) 
+              .swiper-slide.swiper-slide-Hotdeal
+                a(title=item.ten_san_pham)
+                  .inner_sale
+                    span -#{item.giam_gia}%
+                  .image-product-hotdeal
+                    img(src=item.hinh_anh)
+                  .info-product-hotdeal
+                    .text_name
+                      a(href=`/${item.slug}` title=item.ten_san_pham) #{item.ten_san_pham}
+                    .price-product-hotdeal
+                      .price
+                        p.price_old Giá gốc: #{item.gia}$
+                        p.price_new Chỉ còn: #{(item.priceNew)}$          
+                      .buy_now 
+                        span Thêm vào giỏ
+          .swiper-pagination
+        .swiper-button-prev
+        .swiper-button-next

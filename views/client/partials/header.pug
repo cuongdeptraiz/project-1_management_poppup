@@ -1,0 +1,96 @@
+header.header
+  .container-fluid.container_fluid
+    .row
+      .col-6.inner_contact
+        div.inner_phone
+          span.hotline Hotline 
+          span.phone_red 1800 68 86 
+          span (Miễn phí)
+        div.inner_search_diachi
+          span Tìm siêu thị
+      .col-6.inner_user(style="display: flex;justify-content: center")
+        form(
+          action="/login"
+          method="POST"  
+          )
+            button(type="submit" style="border:none;background-color:transparent") Tải ứng dụng |
+        if(users)
+          form(
+            action="/auth/info"
+            method="POST"  
+            )
+              button(type="submit" style="border:none;background-color:transparent")  
+                i.fa-solid.fa-user
+                |  Xin chào, #{users.full_name}
+        else
+          form(
+            action="/auth"
+            method="POST"  
+            )
+              button(type="submit" style="border:none;background-color:transparent")  
+                i.fa-solid.fa-user
+  .container.container_fake
+    .row
+      .col-9
+        .inner_logo_search
+          .inner_logo
+            a(href="/")
+              img(src="/images/logoBibo.png", alt="Logo bibomart")
+          form(
+            action="/search"
+            method="GET"  
+            )
+              .input-group(style="width: 555px;margin-left: 85px;margin-top: 7px;")
+                input(type="text" placeholder="Nhập từ khóa..." name="keyword" class="form-control keyword_search")
+                .input-group-append
+                button(
+                  class="btn btn-success btn_search"
+                  type="submit"
+                  ) Tìm kiếm
+      .col-3.inner_right_container
+        .inner_shopping
+          form(
+            action="/cart"
+            method="POST"  
+          )
+            button(type="submit" style="border:none;background-color:transparent")  
+              i.fa-solid.fa-cart-shopping
+              | Giỏ hàng (#{lengthCart ? lengthCart.totalQuantity : 0 }) |
+          form(
+            action="/thongbao"
+            method="POST"  
+          )
+            button(type="submit" style="border:none;background-color:transparent") 
+              i.fa-solid.fa-bell
+              |Thông báo
+
+
+
+  .container-fluid
+    .row
+      .inner_menu
+        ul
+          li
+            a(href="/suachobe") Sữa cho bé
+          li
+            a(href="/suachobe") Bỉm tã & vệ sinh
+          li
+            a(href="/suachobe") Bình sữa & phụ kiện
+          li
+            a(href="/suachobe") Ăn dặm, dinh dưỡng
+          li
+            a(href="/suachobe") Vitamin & sức khỏe
+          li
+            a(href="/suachobe") Đồ dùng mẹ & bé
+          li
+            a(href="/suachobe") Đồ sơ sinh
+          li
+            a(href="/suachobe") Thời trang & phụ kiện
+          li
+            a(href="/suachobe") Xe cho bé
+          li
+            a(href="/suachobe") Đồ chơi, học tập
+          li
+            a(href="/suachobe") Mẹ bầu & sau sinh
+          li
+            a(href="/suachobe") Chăm sóc gia đình

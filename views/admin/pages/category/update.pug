@@ -1,0 +1,92 @@
+extends ../../layouts/default.pug
+
+block main
+  if(role.quyen.includes("category_update"))
+    .main_create
+      h2.mb-4 Cập nhật danh mục
+      each item in record
+        form(
+          action=`${prefixAdmin}/category/updateCategory?_method=PATCH`
+          id="form_updateItem_category"
+          method="POST"
+          enctype="multipart/form-data"
+        )
+          div(class="form-group d-none")
+            label(for="id") id
+            input(
+            type="text"
+            class="form-control"
+            id="id"
+            name="id"
+            required
+            value=item.id
+            )
+          div(class="form-group" upload_image)
+            p(style="margin:0") Ảnh *
+            input(
+            type="file"
+            class="form-control-file"
+            id="hinh_anh"
+            name="hinh_anh"
+            accept="image/*"
+            upload_image_input
+            )
+            img(class="image_preview" src="" upload_image_preview)
+            span(class="reload" reload_image) x
+          div(class="form-group")
+            label(for="ten_danh_muc") Tiêu đề *
+            input(
+            type="text"
+            class="form-control"
+            id="ten_danh_muc"
+            name="ten_danh_muc"
+            required
+            value=item.ten_danh_muc
+            )
+          div(class="form-group")
+            label(for="danh_muc_cha") Danh mục cha
+            input(
+            type="text"
+            class="form-control"
+            id="danh_muc_cha"
+            name="danh_muc_cha"
+            placeholder="Nếu có"
+            value=item.danh_muc_cha
+            )
+          div(class="form-group")
+            label(for="mo_ta") Mô tả *
+            textarea(
+            class="form-control"
+            id="mo_ta"
+            name="mo_ta"
+            rows="4"
+            )=item.mo_ta
+          div(class="form-group form-check form-check-inline")
+            input(
+            type="radio"
+            class="form-check-input"
+            id="statusActive"
+            name="trang_thai"
+            value="active"
+            checked
+            )
+            label(for="quantity" class="form-check-label") Đang hoạt động
+          div(class="form-group form-check form-check-inline")
+            input(
+            type="radio"
+            class="form-check-input"
+            id="statusInActive"
+            name="trang_thai"
+            value="inactive"
+            )
+            label(for="quantity" class="form-check-label") Dừng hoạt động
+          div(class="form-group")
+            button(
+            type="submit"
+            class="add_item"
+
+            ) Cập nhật
+            button(class="back")
+            a(href=`${prefixAdmin}/category`) Quay lại  
+  else
+    h3 Bạn bị hạn chế quyền này

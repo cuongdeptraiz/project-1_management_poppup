@@ -1,0 +1,5 @@
+mixin filterStatus(filterStatus)
+    each fillter in fillerStatus
+        button(
+            class=`btn btn-sm ml-1 btn-outline-success ${fillter.class}` 
+            button_status=fillter.status) #{fillter.name}

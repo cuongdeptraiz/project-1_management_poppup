@@ -1,0 +1,24 @@
+extends ../../layouts/default.pug
+include ../../mixins/slide.pug
+include ../../mixins/product_hotdeal.pug
+
+block main
+  - if(messages.success)
+    .messages.info
+      div(class="alert alert-success animate__animated animate__bounceInDown" id="alerts" role="alert" 
+      style="position: absolute;width: 300px;text-align: center;top: 165px;left: 550px;z-index: 9999;") #{messages.success}
+  +slide()
+  +product_hotdeal()
+  if(users)
+    form(
+      action="/chat"
+      method="POST"
+    )
+      button(
+        type="submit"
+        class="btn btn-success"
+        style="font-size: 37px;position: fixed;top: 310px;right: 25px;z-index: 9998;width: 75px;margin-top: 25px;border-radius: 100%;"
+      ) 
+        i.fa-brands.fa-rocketchat
+
+

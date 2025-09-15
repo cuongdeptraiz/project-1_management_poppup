@@ -1,0 +1,43 @@
+extends ../../layouts/default.pug
+
+block main
+  .main_info
+    h2(style="color:#FF9182") Chi tiết sản phẩm
+    each item in products
+      .container
+        .row
+          .col-4
+            img(src=item.hinh_anh)
+          .col-8(style="text-align:left")
+            ul.inner_ul_info
+              li
+                h3(style="color:#525252") #{item.ten_san_pham}
+              li
+                span Mã: #{item.id}
+              li
+                span Giá: #{String(item.gia).replace(/\B(?=(\d{3})+(?!\d))/g, ".")} $
+              li
+                span Giảm giá : #{item.giam_gia}%
+              li
+                span Số lượng : #{item.so_luong}
+              li
+                if(item.trang_thai == "active")
+                  span Trạng thái : Hoạt động
+                else
+                  span Trạng thái : Ngừng hoạt động
+              li
+                details
+                  summary.title_mota Mô tả sản phầm 
+                  span.sectione_mota !{item.mo_ta}
+              li
+                div(class="form-group")
+                  button(class="back" style="background-color:#A9F1A8;border-radius:10px")
+                    a(href=`${prefixAdmin}/product` style="color:white") Quay lại  
+
+
+
+
+
+
+    script(src="/admin/javascript/products.js")
+    script(src="/admin/javascript/javascript.js")

@@ -1,0 +1,111 @@
+extends ../../layouts/default.pug
+
+block main
+  if(role.quyen.includes("account_create"))
+    - if(messages.error)
+      .messages.info
+        div(class="alert alert-danger " id="alerts" role="alert") #{messages.error}
+    .main_create
+      h2(style="margin-bottom:5") Tạo mới tài khoản
+
+      form(
+        action=`${prefixAdmin}/account/create`
+        id="form_create_account"
+        method="POST"
+        enctype="multipart/form-data"
+      )
+        div(class="form-group" upload_image)
+          p(style="margin:0") Ảnh
+          input(
+            type="file"
+            class="form-control-file"
+            id="avatar"
+            name="avatar"
+            accept="image/*"
+            upload_image_input
+          )
+          img(class="image_preview" src="" upload_image_preview)
+          span(class="reload" reload_image) x
+        div(class="form-group")
+          label(for="full_name") Họ tên
+          input(
+            type="text"
+            class="form-control"
+            id="full_name"
+            name="full_name"
+            value=""
+          )
+        div(class="form-group")
+          label(for="email") Email
+          input(
+            type="email"
+            class="form-control"
+            id="email"
+            name="email"
+              required
+              value=""
+              autocomplete="off"
+          )
+        div(class="form-group")
+          label(for="password") Password
+          input(
+            type="password"
+            class="form-control"
+            id="password"
+            name="password"
+            input_pw
+            required
+            value=""
+            autocomplete="new-password"
+          )
+          i.fa-solid.fa-eye.icon_eye_show
+          i.fa-solid.fa-eye-slash.icon_eye_hidden
+        div(class="form-group")
+          label(for="phone") Số điện thoại
+          input(
+            type="number"
+            class="form-control"
+            id="phone"
+            name="phone"
+            required
+            value=""
+          )
+        div(class="form-group")
+          label(for="role_id") Phân quyền
+          select(
+            name="role_id"
+            id="role_id"
+            class="form-control")
+            option(disabled selected) -- Chọn quyền--
+            each record in records
+              option(value=record.id) #{record.tieu_de}
+        div(class="form-group form-check form-check-inline")
+          input(
+            type="radio"
+            class="form-check-input"
+            id="statusActive"
+            name="trang_thai"
+            value="active"
+            checked
+          )
+          label(for="quantity" class="form-check-label") Đang hoạt động
+        div(class="form-group form-check form-check-inline")
+          input(
+            type="radio"
+            class="form-check-input"
+            id="statusInActive"
+            name="trang_thai"
+            value="inactive"
+          )
+          label(for="quantity" class="form-check-label") Dừng hoạt động
+        div(class="form-group")
+          button(
+            type="submit"
+            class="add_item"
+
+          ) Thêm mới
+          button(class="back")
+            a(href=`${prefixAdmin}/account`) Quay lại  
+    script(src="/admin/javascript/account.js")
+  else
+    h3 Bạn bị hạn chế quyền này

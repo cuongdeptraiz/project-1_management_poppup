@@ -1,0 +1,46 @@
+extends ../../layouts/default.pug
+
+block main
+  h2(style="color:#FF9182") Chi tiết đơn hàng
+  .container
+    .row
+      .col-12
+        ul.inner_ul_info(style="text-align: left;")
+          li
+            span Mã đơn hàng: #{orders.id}
+          li
+            span Họ tên người mua: #{orders.userInfo.fullName}
+          li
+            span Số điện thoại: 0#{orders.userInfo.phone}
+          li
+            span Địa chỉ: #{orders.userInfo.address}
+          li
+            div.form-group
+              button.back(style="background-color:#A9F1A8;border-radius:10px")
+                a(href=`${prefixAdmin}/order` style="color:white") Quay lại  
+
+    .card.mb-3
+      .card-header Danh sách sản phẩm
+      .card-body
+        table.table.table-hover.table-sm(checkbox_multi)
+          thead
+            tr
+              th STT
+              th Tên sản phẩm
+              th Giá 
+              th Giảm giá
+              th Số lượng
+          tbody
+            each item, index in orders.products
+              tr
+                td #{index + 1}
+                td(style="text-align:left") #{item.nameProduct}
+                td #{item.price}
+                td #{item.giam_gia}
+                td #{item.quantity}
+
+
+
+
+
+

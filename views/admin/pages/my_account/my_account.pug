@@ -1,0 +1,38 @@
+extends ../../layouts/default.pug
+
+block main
+  .main_info
+    h2(style="color:#FF9182") Thông tin cá nhân
+    .container
+      .row
+        .col-4
+          img(src=user.avatar style="width: 300px;height: auto")
+        .col-8(style="text-align:left")
+          ul.inner_ul_info
+            li
+              span Họ tên: <b>#{user.full_name}</b>
+            li
+              span Mã nhân viên: <b>#{user.id}</b>
+            li
+              span Chức vụ: <b>#{role.tieu_de}</b>
+            li
+              span Email: <b>#{user.email}</b>
+            li
+              span Số điện thoại : <b>#{user.phone}</b>
+            li
+              if(user.trang_thai == "active")
+                span Trạng thái : <b>Hoạt động</b>
+              else
+                span Trạng thái : <b>Ngừng hoạt động</b>
+            li
+              div(class="form-group")
+                button(class="back" style="background-color:#A9F1A8;border-radius:10px")
+                  a(href=`${prefixAdmin}/dashboard` style="color:white") Quay lại  
+
+
+
+
+
+
+    script(src="/admin/javascript/products.js")
+    script(src="/admin/javascript/javascript.js")

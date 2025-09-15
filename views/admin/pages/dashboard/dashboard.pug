@@ -1,0 +1,54 @@
+extends ../../layouts/default.pug
+
+block main
+  h3 Material Dashboard
+  .row
+    .col-12
+      .card.mb-4
+        .card-header Thông tin tài khoản
+        .card-body
+          if(user.avatar)
+            img(
+              src=user.avatar
+              style="height:100px;margin-bottom:15px"
+            )
+          if(user.full_name)
+            p Họ tên: <b>#{user.full_name}</b>
+          if(user.email)
+            p Email: <b>#{user.email}</b>
+          if(user.phone)
+            p Số điện thoại: <b>#{user.phone}</b>
+          if(role.quyen)
+            p Phân quyền: <b>#{role.tieu_de}</b>
+  .row
+    .col-3
+      .card.mb-4
+        .card-header Sản phẩm
+        .card-body
+          p Số lượng: <b>#{countAllProduct}</b>
+          p Hoạt động: <b>#{countActiveProduct}</b>
+          p Dừng hoạt động: <b>#{countInactiveProduct}</b>
+    .col-3
+      .card.mb-4
+        .card-header Danh mục
+        .card-body
+          p Số lượng: <b>#{countAllCategory}</b>
+          p Hoạt động: <b>#{countActiveCategory}</b>
+          p Dừng hoạt động: <b>#{countInactiveCategory}</b>
+    .col-3
+      .card.mb-4
+        .card-header Đơn hàng
+        .card-body
+          p Số lượng: <b>#{countAllOrder}</b>
+          p Chờ xác nhận: <b>#{countActiveOrder}</b>
+          p Đã xác nhận: <b>#{countInactiveOrder}</b>
+    .col-3
+      .card.mb-4
+        .card-header Tài khoản
+        .card-body
+          p Số lượng: <b>#{countAllAccount}</b>
+          p Hoạt động: <b>#{countActiveAccount}</b>
+          p Dừng hoạt động: <b>#{countInactiveAccount}</b>
+
+
+

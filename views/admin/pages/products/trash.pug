@@ -1,0 +1,92 @@
+extends ../../layouts/default.pug
+include ../../mixins/filterStatus.pug
+include ../../mixins/formSearch.pug
+include ../../mixins/pagination.pug
+include ../../mixins/formChangeMulti.pug
+
+
+block main
+  - if(messages.success)
+    .messages.info
+      div(class="alert alert-success animate__animated animate__backInRight" id="alerts" role="alert") #{messages.success}
+  - if(messages.danger)
+    .messages.info
+      div(class="alert alert-danger animate__animated animate__backInRight" id="alerts" role="alert") #{messages.danger}
+  .inner_trashh
+    h2.title_pages Thùng rác
+    .card.mb-3
+      .card-header Bộ lọc và Tìm kiếm
+      .card-body
+        .row
+          .col-6
+            +filterStatus(fillerStatus)
+          .col-6
+            +formSearch()
+    .card.mb-3
+      .card-header Danh sách
+      .card-body     
+        .row
+          .col-8
+          .col-4
+            .inner_add_trash
+              a(
+                href=`${prefixAdmin}/product`
+                class="btn btn-outline-success"
+              ) 
+                i.fa-solid.fa-trash 
+                | Quay lại
+        table(
+          class="table table-hover table-sm"
+          update_trash
+          )
+          thead
+            tr
+
+              th STT
+              th Hình ảnh
+              th Tiêu đề  
+              th Mô tả  
+              th % giảm giá
+              th Giá
+              th Số lượng
+              if(role.quyen.includes("products_update") || role.quyen.includes("products_delete"))
+                th Hành động
+          tbody                        
+            each item,index in products
+              tr
+
+                td #{index+1}
+                td
+                  img(
+                    class="img_admin"
+                    src=item.hinh_anh
+                    alt="Sản phẩm"
+                    width="100px"
+                    height="auto")
+                td #{item.ten_san_pham}
+                td !{item.mo_ta}
+                td #{item.giam_gia}
+                td #{item.gia}
+                td #{item.so_luong}
+
+                td
+                  if(role.quyen.includes("products_update"))
+                    button(class="btn btn-warning btn-sm" btn_update data_id=item.id) Khôi phục
+                  if(role.quyen.includes("products_delete"))
+                    button(class="btn btn-danger btn-sm ml-1" btn_delete_permanently data_id=item.id) Xóa
+    +pagination()
+    form(
+      action=""
+      method="POST"
+      id="form_update"
+      data_path=`${prefixAdmin}/product/update`
+    )
+    form(
+      action=""
+      method="POST"
+      id="form_delete_permanently"
+      data_path=`${prefixAdmin}/product/delete_permanently`
+    )
+    script(src="/admin/javascript/products.js")
+    script(src="/admin/javascript/javascript.js")
+

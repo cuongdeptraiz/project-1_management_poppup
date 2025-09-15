@@ -1,0 +1,60 @@
+extends ../../layouts/default.pug
+include ../../mixins/box_head.pug
+
+
+block main
+  - if(messages.success)
+    .messages.info
+      div(class="alert alert-success animate__animated animate__bounceInDown" id="alert" role="alert" 
+      style="position: absolute;width: 300px;text-align: center;top: 165px;left: 550px;") #{messages.success}
+  .inner_products
+    .container
+      .row
+        .inner_title
+          span Trang chủ > Sản phẩm
+      .row
+        .inner_product
+          .row
+            each item in products
+              .inner_image
+                .col-6
+                  img(src=item.hinh_anh)
+              .col-6.inner_info
+                .row
+                  .col-12
+                    .inner_name
+                      span #{item.ten_san_pham}
+                  .col-12
+                    .inner_brand
+                      span Thương hiệu: 
+                      span.brand_blue Heinz | 
+                      span MSP: #{item.id}
+                  .col-12.price_solid_bottom
+                    .inner_price
+                      span.text_price_new #{item.priceNew}$
+                      span.text_price_old #{item.gia}$
+                      span.sale -#{item.giam_gia}%
+                  .col-12
+                    .inner_remaining_quantity
+                      span Còn: <b style="color:red">#{item.so_luong}</b> sản phẩm
+                  button.decrease -
+                  button.increase +
+                  form(
+                    action=`/cart/add/${item.id}`
+                    method="POST"
+                  )
+                    .col-12
+                      .inner_quantity
+                        .inner_text
+                          span.text_quantity Số lượng
+                        .inner_number
+                          input(type="number" name="quantity" value="1" min="1" max=item.so_luong readonly).input_number
+                    .col-12
+                      .inner_add_cart
+                        button(type="submit").text_add_cart Thêm vào giỏ hàng
+          .row
+            .inner_mota
+              each item in products
+                details
+                  summary.title_mota Mô tả sản phầm
+                  span.sectione_mota !{item.mo_ta}

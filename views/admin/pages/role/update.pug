@@ -1,0 +1,49 @@
+extends ../../layouts/default.pug
+
+block main
+  if(role.quyen.includes("role_update"))
+    .main_create
+      h2 Cập nhật nhóm quyền
+      each item in records
+        form(
+          action=`${prefixAdmin}/role/updateItem?_method=PATCH`
+          id="form_update_role"
+          method="POST"
+        )
+          div(class="form-group d-none")
+            label(for="id") Mã
+            input(
+              type="text"
+              class="form-control"
+              id="id"
+              name="id"
+              value=item.id
+            )
+          div(class="form-group")
+            label(for="tieu_de") Tiêu đề
+            input(
+              type="text"
+              class="form-control"
+              id="tieu_de"
+              name="tieu_de"
+              value=item.tieu_de
+              required
+            )
+          div(class="form-group")
+            label(for="mo_ta") Mô tả
+            textarea(
+              class="form-control"
+              id="mo_ta"
+              name="mo_ta"
+              rows="3"
+            )=item.mo_ta
+          div(class="form-group")
+            button(
+              type="submit"
+              class="add_item"
+
+            ) Cập nhật
+            button(class="back")
+              a(href=`${prefixAdmin}/role`) Quay lại  
+  else
+    h3 Bạn bị hạn chế quyền này

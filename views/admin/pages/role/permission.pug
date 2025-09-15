@@ -1,0 +1,165 @@
+extends ../../layouts/default.pug
+
+block main
+  if(role.quyen.includes("role_permission"))
+    - if(messages.success)
+      .messages.info
+        div(class="alert alert-success " id="alerts" role="alert") #{messages.success}
+    - if(messages.danger)
+      .messages.info
+        div(class="alert alert-danger " id="alerts" role="alert") #{messages.danger}
+    h2.title_pages Phân quyền
+    div(data_records=records)
+    if(records)
+      .card.mb-3
+        .card-body
+          .row
+            .col-6
+            .col-6
+              .inner_add_trash
+                button(
+                  type="submit"
+                  class="btn btn-primary"
+                  button_submit
+                ) Cập nhật   
+                a(
+                  href=`${prefixAdmin}/role`
+                  class="btn btn-outline-success"
+                ) Quay lại     
+        table(
+          class="table table-hover table-sm "
+          table_permission
+          )
+          thead
+            tr
+              th(style="text-align:left") Tính năng
+              each item in records
+                th(class="text-center") #{item.tieu_de} 
+
+          tbody
+            tr(data_name="id" class="d-none")
+              td    
+              each item in records
+                td(class="text-center")
+                  input(type="text" name="id" value=item.id)   
+            tr(data_name="select_all")
+              td( style="text-align:left")
+                b Tất cả
+              -for(let i = 0; i < records.length;i++)
+                td(class="text-center")
+                  input(type="checkbox" name="id" value)  
+            //- Sản phẩmphẩm
+            tr
+              td(colspan="4" style="text-align:left")
+                b Tính năng sản phẩm
+            tr(data_name="products_view")
+              td(style="text-align:left") Xem
+              -for(let i = 0; i < records.length;i++)
+                td(class="text-center")
+                  input(type="checkbox" name="id" value)
+            tr(data_name="products_create")
+              td(style="text-align:left") Thêm mới
+              -for(let i = 0; i < records.length;i++)
+                td(class="text-center")
+                  input(type="checkbox" name="id" value)
+            tr(data_name="products_update")
+              td(style="text-align:left") Chỉnh sửa
+              -for(let i = 0; i < records.length;i++)
+                td(class="text-center")
+                  input(type="checkbox" name="id" value)
+            tr(data_name="products_delete")
+              td(style="text-align:left;color:red") Xóa
+              -for(let i = 0; i < records.length;i++)
+                td(class="text-center")
+                  input(type="checkbox" name="id" value)
+            //- Danh mục
+            tr
+              td(colspan="4" style="text-align:left")
+                b Tính năng danh mục
+            tr(data_name="category_view")
+              td(style="text-align:left") Xem
+              -for(let i = 0; i < records.length;i++)
+                td(class="text-center")
+                  input(type="checkbox" name="id" value)
+            tr(data_name="category_create")
+              td(style="text-align:left") Thêm mới
+              -for(let i = 0; i < records.length;i++)
+                td(class="text-center")
+                  input(type="checkbox" name="id" value)
+            tr(data_name="category_update")
+              td(style="text-align:left") Chỉnh sửa
+              -for(let i = 0; i < records.length;i++)
+                td(class="text-center")
+                  input(type="checkbox" name="id" value)
+            tr(data_name="category_delete")
+              td(style="text-align:left;color:red") Xóa
+              -for(let i = 0; i < records.length;i++)
+                td(class="text-center")
+                  input(type="checkbox" name="id" value)
+            tr
+              td(colspan="4" style="text-align:left")
+                b Tính năng nhóm quyền
+            tr(data_name="role_view")
+              td(style="text-align:left") Xem
+              -for(let i = 0; i < records.length;i++)
+                td(class="text-center")
+                  input(type="checkbox" name="id" value)
+            tr(data_name="role_create")
+              td(style="text-align:left") Thêm mới
+              -for(let i = 0; i < records.length;i++)
+                td(class="text-center")
+                  input(type="checkbox" name="id" value)
+            tr(data_name="role_update")
+              td(style="text-align:left") Chỉnh sửa
+              -for(let i = 0; i < records.length;i++)
+                td(class="text-center")
+                  input(type="checkbox" name="id" value)
+            tr(data_name="role_permission")
+              td(style="text-align:left") Phân quyền
+              -for(let i = 0; i < records.length;i++)
+                td(class="text-center")
+                  input(type="checkbox" name="id" value)
+            tr(data_name="role_delete")
+              td(style="text-align:left;color:red") Xóa
+              -for(let i = 0; i < records.length;i++)
+                td(class="text-center")
+                  input(type="checkbox" name="id" value)
+            tr
+              td(colspan="4" style="text-align:left")
+                b Tính năng tài khoản
+            tr(data_name="account_view")
+              td(style="text-align:left") Xem
+              -for(let i = 0; i < records.length;i++)
+                td(class="text-center")
+                  input(type="checkbox" name="id" value)
+            tr(data_name="account_create")
+              td(style="text-align:left") Thêm mới
+              -for(let i = 0; i < records.length;i++)
+                td(class="text-center")
+                  input(type="checkbox" name="id" value)
+            tr(data_name="account_update")
+              td(style="text-align:left") Chỉnh sửa
+              -for(let i = 0; i < records.length;i++)
+                td(class="text-center")
+                  input(type="checkbox" name="id" value)
+            tr(data_name="account_delete")
+              td(style="text-align:left;color:red") Xóa
+              -for(let i = 0; i < records.length;i++)
+                td(class="text-center")
+                  input(type="checkbox" name="id" value)
+    else
+      h3 Chưa có bản ghi nào!
+    form(
+      action=`${prefixAdmin}/role/permission?_method=PATCH`
+      method="POST"
+      id="form_permission"
+    )
+      div(class="form-group" class="d-none")
+        input(
+          type="text"
+          class="form-control"
+          name="permission"
+        )
+    script(src="/admin/javascript/role.js")
+  else
+    h3 Bạn bị hạn chế quyền này
